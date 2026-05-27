@@ -22,7 +22,7 @@ description: "Task list for Support for Overdue Todo Items"
 
 **Purpose**: Confirm the existing test suite and development environment are healthy before any modifications.
 
-- [ ] T001 Confirm baseline test suite passes with `cd packages/frontend && npm test -- --watchAll=false` and record current coverage baseline
+- [X] T001 Confirm baseline test suite passes with `cd packages/frontend && npm test -- --watchAll=false` and record current coverage baseline
 
 ---
 
@@ -44,14 +44,14 @@ description: "Task list for Support for Overdue Todo Items"
 
 ### Tests for User Story 1 ⚠️ Write FIRST — tests MUST FAIL before any implementation
 
-- [ ] T002 [US1] Add `describe('Overdue behaviour')` block with `jest.useFakeTimers()` setup covering all 7 acceptance scenarios (incomplete past-due = overdue class applied; due today = no overdue class; future due = no overdue class; completed past-due = no overdue class; no due date = no overdue class; sr-only "Overdue" span rendered when overdue; due-date text receives `todo-card--overdue` danger-color class) in `packages/frontend/src/components/__tests__/TodoCard.test.js`
+- [X] T002 [US1] Add `describe('Overdue behaviour')` block with `jest.useFakeTimers()` setup covering all 7 acceptance scenarios (incomplete past-due = overdue class applied; due today = no overdue class; future due = no overdue class; completed past-due = no overdue class; no due date = no overdue class; sr-only "Overdue" span rendered when overdue; due-date text receives `todo-card--overdue` danger-color class) in `packages/frontend/src/components/__tests__/TodoCard.test.js`
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Add `TODAY` constant (`new Date().toISOString().split('T')[0]`) and `isOverdue(todo)` pure helper function at module level (before the component) in `packages/frontend/src/components/TodoCard.js`
-- [ ] T004 [US1] Apply `todo-card--overdue` conditional CSS class to the card wrapper `<div>` using template literal: `` `todo-card ${todo.completed ? 'completed' : ''} ${isOverdue(todo) ? 'todo-card--overdue' : ''}` `` in `packages/frontend/src/components/TodoCard.js` (depends on T003)
-- [ ] T005 [US1] Render `<span className="sr-only" aria-label="Overdue" />` inside the card wrapper immediately after the opening `<div>`, conditionally when `isOverdue(todo)` is true, in `packages/frontend/src/components/TodoCard.js` (depends on T003, T004)
-- [ ] T006 [P] [US1] Add three CSS rule blocks to `packages/frontend/src/App.css` after the existing `.todo-card` rules: (1) `.todo-card--overdue { border-left: 4px solid var(--danger-color); }`, (2) `.todo-card--overdue .todo-due-date { color: var(--danger-color); font-weight: 600; }`, (3) `.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }`
+- [X] T003 [US1] Add `TODAY` constant (`new Date().toISOString().split('T')[0]`) and `isOverdue(todo)` pure helper function at module level (before the component) in `packages/frontend/src/components/TodoCard.js`
+- [X] T004 [US1] Apply `todo-card--overdue` conditional CSS class to the card wrapper `<div>` using template literal: `` `todo-card ${todo.completed ? 'completed' : ''} ${isOverdue(todo) ? 'todo-card--overdue' : ''}` `` in `packages/frontend/src/components/TodoCard.js` (depends on T003)
+- [X] T005 [US1] Render `<span className="sr-only" aria-label="Overdue" />` inside the card wrapper immediately after the opening `<div>`, conditionally when `isOverdue(todo)` is true, in `packages/frontend/src/components/TodoCard.js` (depends on T003, T004)
+- [X] T006 [P] [US1] Add three CSS rule blocks to `packages/frontend/src/App.css` after the existing `.todo-card` rules: (1) `.todo-card--overdue { border-left: 4px solid var(--danger-color); }`, (2) `.todo-card--overdue .todo-due-date { color: var(--danger-color); font-weight: 600; }`, (3) `.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }`
 
 **Checkpoint**: Run `cd packages/frontend && npm test -- --watchAll=false`. All 7 overdue tests in T002 must now pass and existing tests must not regress.
 
@@ -61,8 +61,8 @@ description: "Task list for Support for Overdue Todo Items"
 
 **Purpose**: Final coverage validation and manual end-to-end verification.
 
-- [ ] T007 [P] Run full frontend test suite with coverage and confirm ≥ 80% across statements, branches, functions, and lines: `cd packages/frontend && npm test -- --coverage --watchAll=false`
-- [ ] T008 [P] Manually verify the feature against all three quickstart scenarios (past-due incomplete = overdue indicator, future-due incomplete = no indicator, completed past-due = no indicator) following `specs/001-overdue-todo-items/quickstart.md`
+- [X] T007 [P] Run full frontend test suite with coverage and confirm ≥ 80% across statements, branches, functions, and lines: `cd packages/frontend && npm test -- --coverage --watchAll=false`
+- [X] T008 [P] Manually verify the feature against all three quickstart scenarios (past-due incomplete = overdue indicator, future-due incomplete = no indicator, completed past-due = no indicator) following `specs/001-overdue-todo-items/quickstart.md`
 
 ---
 
